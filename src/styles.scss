@@ -1,1 +1,58 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --pink: #ffb6d5;
+  --pink-dark: #ff90c2;
+  --mint: #bff5e7;
+  --lavender: #e3d7ff;
+  --cream: #fff7e6;
+  --text: #3a2c3f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Baloo 2", cursive;
+  color: var(--pink-dark);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      #ffe6f1 0px,
+      #ffe6f1 16px,
+      #ffd1e8 16px,
+      #ffd1e8 32px
+    );
+}
+
+.card, .table, .form-control, .navbar, .alert {
+  border-radius: 18px;
+}
+
+.form-control, .table, .card, .navbar {
+  border: 2px solid #f3d6e6;
+  box-shadow: 0 6px 16px rgba(255, 182, 213, 0.25);
+}
+
+.navbar {
+  background: linear-gradient(45deg, var(--pink), var(--cream));
+}
+
+.nav-link {
+  color: var(--text) !important;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--pink-dark);
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 6px 12px rgba(255, 144, 194, 0.35);
+}
+
+.btn-primary:hover {
+  background: #ff7ab5;
+}
+
+h2, h5 {
+  color: #7a4b6f;
+}

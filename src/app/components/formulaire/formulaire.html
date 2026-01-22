@@ -1,0 +1,138 @@
+<div class="container-md my-5 px-md-5 px-2">
+    <div class="bandeau">
+        <div class="bg-body-tertiary px-md-5 px-3">
+            <h2 class="pt-4 pb-2 text-center"><span class="me-1">🌸</span> Envoyez-nous un message <span class="me-1">🌸</span></h2>
+
+            <!-- Formulaire -->
+            <form [formGroup]="formulaire" id="monFormulaire" (ngSubmit)="envoyerFormulaire()">
+                <div class="row mb-4">
+
+                    <!-- Nom -->
+                    <div class="col-12 col-md-6 mb-3">
+                        <label class="form-label">Nom</label>
+                        <input class="form-control" id="nom" placeholder="Votre nom" formControlName="nom" type="text"
+                            [class.is-invalid]="formulaire.get('nom')?.invalid && formulaire.get('nom')?.touched"
+                            required>
+                        @if(formulaire.get('nom')?.hasError('required') && formulaire.get('nom')?.touched) {
+                        <div class="text-danger small mt-1">Votre nom est requis</div>
+                        }
+                        @if(formulaire.get('nom')?.hasError('minlenght') && formulaire.get('nom')?.touched) {
+                        <div class="text-danger small mt-1">Nombre de caractères insuffisant</div>
+                        }
+                    </div>
+
+                    <!-- Email -->
+                    <div class="col-12 col-md-6 mb-3">
+                        <label class="form-label">Email</label>
+                        <input class="form-control" id="email" placeholder="Votre email" formControlName="email"
+                            type="email"
+                            [class.is-invalid]="formulaire.get('email')?.invalid && formulaire.get('email')?.touched"
+                            required>
+                        @if(formulaire.get('email')?.hasError('required') && formulaire.get('email')?.touched) {
+                        <div class="text-danger small mt-1">Votre email est requis</div>
+                        }
+                        @if(formulaire.get('email')?.hasError('email') && formulaire.get('email')?.touched) {
+                        <div class="text-danger small mt-1">Un mail valide est requis</div>
+                        }
+                    </div>
+
+                </div>
+                <div class="row mb-4">
+
+                    <!-- Régions -->
+                    <div class="col-12 col-md-4 mb-3">
+                        <label for="">Région</label>
+                        <select class="form-control" name="" id="departement" formControlName="region"
+                            (change)="fetchDepartements($event)"
+                            [class.is-invalid]="formulaire.get('region')?.invalid && formulaire.get('region')?.touched"
+                            required>
+                            <option value="">Choisissez votre région</option>
+                            @for (region of listeRegions; track region.code) {
+                            <option [value]="region.code">{{ region.nom }}</option>
+                            }
+
+                        </select>
+                        @if(formulaire.get('region')?.hasError('required') && formulaire.get('region')?.touched) {
+                        <div class="text-danger small mt-1">La région est requise</div>
+                        }
+                        <option value=""></option>
+                    </div>
+
+                    <!-- Départements -->
+                    <div class="col-12 col-md-4 mb-3">
+                        <label for="">Département</label>
+                        <select class="form-control" name="" id="departement" formControlName="departement"
+                            (change)="fetchCommune($event)"
+                            [class.is-invalid]="formulaire.get('departement')?.invalid && formulaire.get('departement')?.touched"
+                            required>
+                            <option value="">Choisissez votre département</option>
+                            @for (departement of listeDepartements; track departement.code) {
+                            <option [value]="departement.code">{{ departement.nom }}</option>
+                            }
+                        </select>
+                        @if(formulaire.get('departement')?.hasError('required') &&
+                        formulaire.get('departement')?.touched) {
+                        <div class="text-danger small mt-1">Le département est requis</div>
+                        }
+                    </div>
+
+                    <!-- Communes -->
+                    <div class="col-12 col-md-4 mb-3">
+                        <label for="">Commune</label>
+                        <select class="form-control" name="" id="commune" formControlName="commune"
+                            [class.is-invalid]="formulaire.get('commune')?.invalid && formulaire.get('commune')?.touched"
+                            required>
+                            <option value="">Choisissez votre commune</option>
+                            @for (commune of listeCommunes; track commune.code) {
+                            <option [value]="commune.code">{{ commune.nom }}</option>
+                            }
+                        </select>
+                        @if(formulaire.get('commune')?.hasError('required') && formulaire.get('commune')?.touched) {
+                        <div class="text-danger small mt-1">La commune est requise</div>
+                        }
+                    </div>
+
+                </div>
+
+                <!-- Sujet -->
+                <div class="mb-3">
+                    <label class="form-label">Sujet</label>
+                    <input class="form-control" id="sujet" placeholder="Sujet de votre message" formControlName="sujet"
+                        type="sujet"
+                        [class.is-invalid]="formulaire.get('sujet')?.invalid && formulaire.get('sujet')?.touched"
+                        required>
+                    @if(formulaire.get('sujet')?.hasError('required') && formulaire.get('sujet')?.touched) {
+                    <div class="text-danger small mt-1">Un sujet est requis</div>
+                    }
+                </div>
+
+                <!-- Message -->
+                    <label class="form-label">Message</label>
+                        <textarea class="form-control" id="message" rows="3" placeholder="Ecrivez votre message" formControlName="message" type="textarea"
+                            [class.is-invalid]="formulaire.get('message')?.invalid && formulaire.get('message')?.touched"
+                            required>
+                        </textarea>
+                    @if(formulaire.get('message')?.hasError('required') && formulaire.get('message')?.touched) {
+                    <div class="text-danger small mt-1">Un message est requis</div>
+                    }
+                    @if(formulaire.get('message')?.hasError('minlenght') && formulaire.get('message')?.touched) {
+                    <div class="text-danger small mt-1">Nombre de caractères insuffisant</div>
+                    }
+
+                <!-- Bouton valider -->
+                <button type="submit" [disabled]="formulaire.invalid" class="btn btn-primary my-3 w-100 mb-5"
+                    href="#">Envoyer le message</button>
+
+            </form>
+
+            <!-- Alerts -->
+            <div class="alert alert-success d-none" role="alert" id="confirmation">
+                Nous avons bien reçu votre message. Il sera traité dans les plus brefs délais.
+            </div>
+            <div class="alert alert-danger d-none" role="alert" id="erreur">
+                Votre message s'est perdu en route, oups
+            </div>
+
+        </div>
+    </div>
+</div>
