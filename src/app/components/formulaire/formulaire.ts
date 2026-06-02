@@ -51,11 +51,13 @@ export class Formulaire {
   
   
   envoyerFormulaire() {
+    // à la place de console log = if(this.formulaire.value){...blabla...}
     console.log(this.formulaire.value);
       const formValues = new FormData();
       for(let key in this.formulaire.value) {
         formValues.append(key, this.formulaire.value[key]);
       }
+      
       this.monApiService.postFormData(formValues).subscribe({
         next: (response) => {
           document.getElementById("monFormulaire")?.remove();

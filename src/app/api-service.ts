@@ -28,12 +28,12 @@ export class ApiService {
   });
   }
 
-  getJsonData() {
-    return this.monClientHttp.get('http://exercice-api.loc/ticketing.php', {
-      headers: { "Authorization": "VBnAzKpOLlf5DZSNpNuXJmvg4" },
-      responseType: 'text'
-    });
-  }
+  // getJsonData() {
+  //   return this.monClientHttp.get('http://exercice-api.loc/ticketing.php', {
+  //     headers: { "Authorization": "VBnAzKpOLlf5DZSNpNuXJmvg4" },
+  //     responseType: 'text'
+  //   });
+  // }
 
   postFormData(formValues: FormData) {
     return this.monClientHttp.post('http://exercice-api.loc/ticketing.php', formValues, {

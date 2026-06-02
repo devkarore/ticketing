@@ -1,3 +1,52 @@
+# Récupérer le projet TP Ticketing
+## Prérequis
+- WSL2 avec Ubuntu
+- Node v20+
+- npm v11+
+- Angular CLI v21+
+- Vm Vagrant avec Homestead + MariaDB11
+
+```
+npm i @angular/cli
+```
+
+
+## Cloner le projet
+
+Dans le dossier wsldev/projects : 
+```
+git clone [URLDuDépôt]
+```
+
+
+## Démarrer la VM et Récupérer la BDD
+
+```
+vagrant up
+```
+
+Puis une fois la VM lancée, on va récupérer le fichier dump-TP_ticketing.sql qui été cloné et l'importer dans une base "TP_ticketing"
+
+## Repositionner l'API PHP
+
+On va récupérer le fichier ticketing.php qui a été cloné et on va le déplacer dans le dossier /dev/projects/exercice_api
+
+## Démarrer le projet
+
+On va se rendre dans le dossier qui a été cloné à partir du dépôt dans wsldev/projects/nomDuProjet puis on va faire 
+
+```
+npm install
+```
+
+Et enfin on démarre le serveur local pour tester le projet
+
+```
+ng serve
+```
+
+--------------------------------------
+
 # Ticketing
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
@@ -57,3 +106,7 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+
+## utile
+Mailpit : http://localhost:8025/
